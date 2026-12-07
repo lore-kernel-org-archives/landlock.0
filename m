@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795395071;
-	b=cRH47WPnz/5JSrPDuAmPgyZFso9r3eETOXYMGEMFIgcc3LKV1KF8rUjenKk9HYez36OV
-	 ZADlCsaXaJteHqX8Kqyzso8T+WB42YSGovD/AOC6+LdWjKbwNm6BWzldqHBLuJZLoHjMW
-	 QoWG46Q8nOBXCmFyV+AIgFNkDyTqA2ZlsNheQUZ0Fe/1K/1n8MVCElwfdrQFh1jcy0OMa
-	 gXwlZbJNalNfZdGdS1zj5KlKCp9la/0vjYqqtcoEWTqc9AcIk5TL58nUpUn3Wj0WR6ZJO
-	 p6qRRv9eGQkHnaYlv8P2kfgIOEMuc9AjBUnvN78tm6S5F88bOL+uCPZi2wDYZklPrfQ==
+	t=1796663947;
+	b=t80oGn2C5nCPbjw/eIR5HCCu2nnIRiIi6KLvSvRfSn89Drel9a+waeZwE5tKI0/gslTb
+	 8vqdafbRob5rjUOnrabBWvBRvdtUrLe4c618MEeKZ2EoOSOf6F6QykAt13nowGLlXGRxG
+	 QuYELA5kjVdyoBJvkxlEO9GT6vt28jEylINcRZCyKD//7V4/mJUV3Ejwj0bwmE7OinP1A
+	 q1bNn9UXSSQzVDEt8lTKCipDNBEnQND6EomLBgM3kV7QMF4Parg+a1aqfl/p1Oh+hfK2E
+	 wmQ0g/fGlPvmacHlAotcBOW2miFudpTgoQgODWFurjhb71ytNYFRq4lgLDJ6Ii6ld1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795395071;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:X-OQ-MSGID:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ol2lb5fxCjexFvqhzfEV6DvhEakCIkM/eh+4eooMDjk=;
-	b=1FesqQh3mEAPbHyVyX2hkv+ENb09RpxqMCGcoqtKTHDsOU6m7l5DEYtyZ3rdAqg/Z+Es
-	 EM+McCoU9n8nzFRpL0CGvCJ1V58s3lE3PS/DPlrIk0kzQEG4M4K9AHm1Qw6vZHhEGfjkO
-	 8BbUXj/YNVFE9SgoERCgnwTUiuxH6py34HjsDoq5e2K/Y8+xOUASONjk9zfhPxDepRN7g
-	 5POk6+RBrpYPlZgk3zoit97rmBUqmZSs+EWpworrqW+UKGL+OYlgoi7NCeUBogaMtiJ3Y
-	 /28yxMxgGi8m47AxHpsSHIL1TGAscXJelZmvp0+vk1wW88xnfapqLGtkxVzlLrGVWmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663947;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Infomaniak-Routing;
+	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
+	b=p7YLLB40FNO3q59S0xSl9fq+l7S4qQXw/j0z1g42zfVQFaWTKQwYIBWWcjlIvhJmqSmz
+	 WgROoK3VASxfmgEZWHsJmcm9XhGd9kJtOcaCgkJK4zsrEdS484k3dTFSQYyHBMJJX0hPd
+	 +YH6dEUHJOL6FsWPJHt2ql5wp0hrCLw8E5Bq++48UePw+PPLqUujCBFneNTbbJGPHpF4S
+	 aIJoogLWU5jO8hmJM/b3n6iymuqacqu500n/uVH287HteJJ/9puPbCFakVJY5zJhG91+5
+	 Ii1PvVY0PFceBU/0++RL2psZxRHoGdaK3nNLOc8rZR4DTsPe3TOYGom0WZC8mZYPGdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ekv3LzQk;
-	arc=none smtp.remote-ip=43.163.128.55
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.55])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+;
+	arc=none smtp.remote-ip=83.166.143.172
+Received: from smtp-8fac.mail.infomaniak.ch (smtp-8fac.mail.infomaniak.ch [83.166.143.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB14606A33B
-	for <landlock@lists.linux.dev>; Mon, 23 Nov 2026 00:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB14606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D4A606A334
+	for <landlock@lists.linux.dev>; Mon,  7 Dec 2026 17:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78D4A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ekv3LzQk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795395060; bh=ol2lb5fxCjexFvqhzfEV6DvhEakCIkM/eh+4eooMDjk=;
-	h=Date:From:To:Subject;
-	b=Ekv3LzQkOOB2zlrHpMdJu3I4ExwRrPSw/qgiWs3OsKtgsXv3+Kkh9ZY6MLiv8cw7I
-	 iMQoeRZ449d6OPtXnl+RmsDKfy9rw3grM0B2MPf4I6ywokCBAI0NIZHpLU0bGTKh2D
-	 +5JV0mlMXbJo38OzAsME7kGE8Zk8ENVxyh6FDDU8=
-Received: from ed522b6a8414 ([144.255.82.85])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id CBA8D47D; Mon, 23 Nov 2026 08:50:58 +0800
-X-QQ-mid: xmsmtpt1795395058tcuh2pqlh
-Message-ID: <tencent_5599D3FAC76821CE19A3B0FAFA3916EB0007@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499u18PpHYCyVc5WvAXoV1HjscaY95yUWFu2BTCw9FAxstKG279PDt
-	 7f7JOCNG565t674oDgAo0PwsLzr48EsLIt7fRVWlJn+iJt/iR7o+K76cGSQWwp4TajE8kZRYJDP5
-	 eU6IOzVmyQr8KwQ5cVA5fufhdXPnXsjOC49pTKcCu5citLq3bKgpFoaFjEjR2y3kVvcPcRYYMDSd
-	 9PsQgHQavyb6vSoAqakj6pMI8SrjxYsqoF8AAxBDmyPXvenmbmYoAL3rhXkESzI0MDZ9bh9gDYXi
-	 IroQu2c47riwMZAtzSyT6g2XXHA5+hwrZ6b46KJTWIjwhwv4HA15bkwtPnX9QdLHlIfESvJDtFF7
-	 sZH0/prQrl0QQWeHMguEk/0/6V87Ak0FI/XzRjO7iKAyQbIJ9zWGIxp6s0/4t6QgB8RCFn1jfYTo
-	 XR1fDZ/0vWSzNsE93fYFpm0sX0xlm2iSRuRNSqqeeQwFYsWTe2THypKAoE/Zhb4wVxNXxtCjK7fB
-	 6VCT+gjbr15bXzCpezR9s8Y0epTSilXSk4mBCN0ISCc0Yw6l6185+6ielrCeeKZH6jm39TqSXtmX
-	 Qe/Qzty8IkOHCn31SNijrTUz+iTyVX3U2PrZnBu3iSeVZbX/0Xgy2/6WzJqEMq6LZDH/aI6lqvdd
-	 eVD614knLTMvozvs+pmEKWzn4QgqvqZqJMDsbMOmIWlJZ7D/fXjVklkWklPAEz8aL50wazyIQU6C
-	 CuXp+gjyE81nu1VbBZyXACJhciHcMwayr2ep3ZlArxM95pgTG/ZtPTCO42/mlpR1XhK3P2Z78/e6
-	 XfdQDiCwO9bhN728KDzdLhKHyEMylX7um6Qu7YHF6IQ4cZ5Gb18z6mCQY4lCSe7MRYy4XqgYa1OG
-	 NEVT70LYL+4axXe6NLudYr2nTpqYm0nOlM0GZiXm6ShX0GVdlXuowJRIqUZsaBfUcXznI0pBQq64
-	 6+Eb3E3SQWVZJ1+qWXZm8voglfFhiDGMF8HeZz7DeZQwx26sIwyfg8/ZyXnG2hooYf2P2YyMr2sz
-	 5BQ3bc/RMsqIwJEc0nZMDZsMl1Q37YVQ+m0pUO3qhfztJ6HZNxyO0mKECZzMM=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-Date: Mon, 23 Nov 2026 08:50:58 +0800 (CST)
-From: 2234810978@qq.com
-To: landlock@lists.linux.dev
-X-OQ-MSGID: <192651008.3696.1795395058374@ed522b6a8414>
-Subject: Add multi-language support to go-landlock documentation
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+
+Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjpjb2bDzz3pv5;
+	Mon,  7 Dec 2026 18:18:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796663939;
+	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ljupt9A+44VwH5+V+rfJK+8akJwlkteLu49qspNEU0Qu0MuO1dWNwtH2tPiIDPV9U
+	 Ac5O4oFIdVHAp4qkwrSLz1u4Nj1YwCNdU8Rs8BFUHqzfnSVw3d2Tai6qrzuaoaiVp8
+	 9AJEoEWaHDgJIEbncgdW5+yKuFkwV+QTKhddgSyk=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjpjY5jryz159;
+	Mon,  7 Dec 2026 18:18:57 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>,
+	Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>,
+	landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH v2 1/2] landlock: Document delegation through io_uring personalities
+Date: Mon,  7 Dec 2026 18:18:47 +0100
+Message-ID: <20261207171850.2666336-2-mic@digikod.net>
+In-Reply-To: <20261207171850.2666336-1-mic@digikod.net>
+References: <20261207171850.2666336-1-mic@digikod.net>
 X-Mailing-List: landlock@lists.linux.dev
 List-Id: <landlock.lists.linux.dev>
 List-Post: <mailto:landlock@lists.linux.dev>
@@ -74,17 +84,70 @@ List-Owner: <mailto:landlock+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-Hello Landlock.
+A thread can select an io_uring personality to open a file on behalf of
+a sandboxed thread.  Applicable Landlock checks use the domain saved at
+registration without changing the submitting thread's own domain.
 
- I noticed that the go-landlock project you maintain has 374 stars on GitHub. It focuses on the field of Linux security sandbox and builds underlying security capabilities for the developer community. Such projects usually require clear technical documentation to reach global users, and multi-language support can effectively lower the barriers to use for non-native Chinese speakers.
+Document this delegation next to file descriptor rights to distinguish
+it from passing an already-open file.  A personality retains its saved
+credentials, so enforcing a policy later does not update the domain used
+for delegated opens.
 
- I am translate.js  The author of this MIT-licensed open source JS plug-in can access web pages or README files with one click and automatically translate HTML content, SEO attributes and page elements without changing the original code structure. For open source projects like go-landlock that emphasize readability and dissemination, it can help more international developers understand document content without any barriers.
+This follows up on the standalone documentation patch by Noack [1] and
+the discussion of delegation [2].
 
- if you feel translate.js  It has the potential to help improve the international experience of project documents. You are welcome to try to access it. The project is completely free and can be obtained by searching xnx3/translate on GitHub. If you find it useful, you are sincerely invited to click a star on the project page. This is the greatest support for our continued maintenance.
+Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
+Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+---
 
+Changes since the standalone io_uring patch:
+- Narrow the credential discussion to explicit personality selection for
+  a delegated file open and explain why registration order matters.
+- Place the subsection after "Rights associated with file descriptors"
+  rather than under "Current limitations".
+---
+ Documentation/userspace-api/landlock.rst | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-----------
-Email management powered by https://github.com/xnx3/bizbot
+diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+index 7cc5fde48262..5a1b99e89e31 100644
+--- a/Documentation/userspace-api/landlock.rst
++++ b/Documentation/userspace-api/landlock.rst
+@@ -8,7 +8,7 @@ Landlock: unprivileged access control
+ =====================================
+ 
+ :Author: Mickaël Salaün
+-:Date: November 2026
++:Date: December 2026
+ 
+ The goal of Landlock is to enable restriction of ambient rights (e.g. global
+ filesystem or network access) for a set of processes.  Because Landlock
+@@ -688,6 +688,21 @@ both before and after the enforcement.  It is also possible to pass such file
+ descriptors between processes, keeping their Landlock properties, even when some
+ of the involved processes do not have an enforced Landlock ruleset.
+ 
++Delegating io_uring requests
++----------------------------
++
++A sandboxed thread can register an :manpage:`io_uring(7)` personality
++with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
++on its behalf.  The submitting thread selects the personality in the
++submission queue entry.  Any applicable Landlock checks on the open
++use the domain saved at registration.  Sharing the ring FD does not
++select a personality or change the submitting thread's domain.
++
++Register the personality after enforcing the intended policy.  A
++personality registered earlier retains its original credentials;
++selecting it does not apply Landlock restrictions added since
++registration.
++
+ Compatibility
+ =============
+ 
+-- 
+2.56.1
 
