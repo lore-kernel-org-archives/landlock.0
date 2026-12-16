@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417921;
-	b=3TmGwuhFdQRsNGSsIhsFRbfzDzKo5yGtHXA1LYDDHEdwF0xGVET1rme+WMJaOnlajAGz
-	 9ofsOdyxWcPq6ml0Af88QeKjVu4l1o8VpNeUNjQkzcveM0VXc0Sv65tfNMTzi3xSlgVYN
-	 HGi1POvRx2xs3Soz/fkoGzloq4QA6kX9I40dhkUcO9NYdVEPRSMltg7so3jD8IiGFl52R
-	 MExQZMXVzT4Jmm9yea+sZrgmtGYV3NZZUDRtwI0KDxPHQfzjwoQqDhp4qze/VLeUNsOIz
-	 OQOgRHFi7I+TCr3iM4JCK7T4g8UyIRFAcvXVYb7vCHpnQgHjUrL5FnCBpbfdPdVKPsA==
+	t=1797450296;
+	b=xJlG35j0nG0T5UJgHgdus1e6btpbmBIFH8xf6VYT1ilXRCDe7yQiLlmdEDNy8kpo1XqP
+	 4aGpkiozug8V7MLx3ivmDcKMPFGkiMX8ZeuLcRMxMyAGCxVatE5fSw1TiUrK8KYRJzANh
+	 r9MtzUDFnU+K/Qe0iCSpoXBaeAlnQNnaZX54KOV3CeTkOk/NUeIyFm87aM6toi4fzAsN8
+	 /UuuMviCAp53+unRrTnaZuFR9HSaj7pEJCDTG9Ijl8Lf84NlsYA+cS68w948tWhUK9kDz
+	 gLsBrfjzRettq4GSz0Wt4U5mqg2r89wEN/PD5Y4dzqlI68gqzqW+nJgHhIueo5PwYfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450296;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Infomaniak-Routing;
-	bh=FHggFF3gC06tR9M/Fg3rle/U7Emf7i6fitZoJb9ukBM=;
-	b=BrOG3GzsumAi/EXyvcoMtxKjh3NtAK5f/W0WTR7Ju3ZPLtm0cixpBOtLnLsj+G2UZFkJ
-	 smg+yAQ8cgfK2aDwMUThHW0mVec2YjyteeHt2piTciuXoB3E7p+bJ95/x2W/Q6maKIHoE
-	 alsoQzytTSMjJ2GXVkt1Q7guzYb/iHF0ioeUhn3bpPSWq3xhXlOtfHpuO8PK1ofl5unKL
-	 39hxcvpNZNdI1uROv8O9EnREjLJxX1Z8xdbH8JixCUGzEq+U9IqQNXPJs6mS8qSHyLLSV
-	 AJmJMvMF9TrC49qOO3FGGPbjZYzX1H5fvkPeUu4fhGhjAGmj3BWc2/Y3L3mo02eOsHQ==
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=Wnb233YlmVQHIFuhAv266VNLVi8xvO/4BhLrfvMQqaA=;
+	b=W83m7U9VSK/34c8ipuKzeFQ0yDhwl2qTXvbiM5nml22QoMsnYQ6LCyJ4A1XQUFLFNFzG
+	 rdPdfNQRlws3CX1MclWmE4bXw5rIwmKUN2pcmyQ2TOqNbnWeBXh4oaoyn5cCB0vKB98Fm
+	 OqHVqU91X63B8MJwZAu5mneZMSSdO5vdeX4admnpnwht/lPGrVNrNdqutrfgOovKtu2Au
+	 0GSWvncQw4bIlU298boOz0MJvk00jNAGrvYUKuFTHL7YyHlFG88ceqapUGMcIhFaUTNk2
+	 RdvkanHVRhtll6aUR6DPj7nl+pesc09jhz9Nf+yi5r9kcs9HKkGVyswGMWLAK6HkHIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=digikod.net;
 	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=myfy+dH0;
-	arc=none smtp.remote-ip=185.125.25.15
-Received: from smtp-190f.mail.infomaniak.ch (smtp-190f.mail.infomaniak.ch [185.125.25.15])
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Uy+Tv+7a;
+	arc=none smtp.remote-ip=185.125.25.13
+Received: from smtp-190d.mail.infomaniak.ch (smtp-190d.mail.infomaniak.ch [185.125.25.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7477C606A33A
-	for <landlock@lists.linux.dev>; Wed, 16 Dec 2026 10:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7477C606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343AB606A31D
+	for <landlock@lists.linux.dev>; Wed, 16 Dec 2026 19:44:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 343AB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=myfy+dH0
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jq9Y46fT9z184p;
-	Wed, 16 Dec 2026 11:45:12 +0100 (CET)
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Uy+Tv+7a
+Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqPWl0zxZzy2f;
+	Wed, 16 Dec 2026 20:44:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797417912;
-	bh=FHggFF3gC06tR9M/Fg3rle/U7Emf7i6fitZoJb9ukBM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=myfy+dH0aew0gTJHLt0rmKbqscLZHL2VspRz/NVvYAPWWuRzgpV1ygKprPE+RZEiF
-	 fpOkVxsPnFDn1Cmr5KvfNxpngl30Lg2ZOQ11ILY3d7Wazg6BD0WfZBv6gtgNXCHZL2
-	 rlnTqMtWvG0smfYqxKh9O3f4LjPreq16m8h5rY7o=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jq9Y30lqKzxFP;
-	Wed, 16 Dec 2026 11:45:11 +0100 (CET)
+	s=20191114; t=1797450290;
+	bh=Wnb233YlmVQHIFuhAv266VNLVi8xvO/4BhLrfvMQqaA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Uy+Tv+7aOqnra+rbM75A0FKn37tXnjPWL3p8GnlZd2nS01hacKI1MxU77so71ZMHm
+	 bA1i3dF4D4FK0JBomCz3okpm4HD4mMix4lEsy8pM5KG5V5xVwF/1CAZu2EI7wkC2Ve
+	 4FOsBFhQ0kaK69HD09rhhKZ1HQwwk8z9xjVJ8p+M=
+Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jqPWj5VfVztMX;
+	Wed, 16 Dec 2026 20:44:49 +0100 (CET)
 From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
 To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
 Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jann Horn <jannh@google.com>,
-	Jens Axboe <axboe@kernel.dk>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Justin Suess <utilityemal77@gmail.com>,
-	Kees Cook <kees@kernel.org>,
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Tingmao Wang <m@maowtm.org>,
-	Ubisectech Sirius <bugreport@ubisectech.com>,
-	Willy Tarreau <w@1wt.eu>,
 	landlock@lists.linux.dev,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH v4 2/2] landlock: Document the access-control threat model
-Date: Wed, 16 Dec 2026 11:44:55 +0100
-Message-ID: <20261216104457.377718-3-mic@digikod.net>
-In-Reply-To: <20261216104457.377718-1-mic@digikod.net>
-References: <20261216104457.377718-1-mic@digikod.net>
+Subject: [PATCH] landlock: Recommend the Rust and Go userspace libraries
+Date: Wed, 16 Dec 2026 20:44:36 +0100
+Message-ID: <20261216194442.413875-1-mic@digikod.net>
 X-Mailing-List: landlock@lists.linux.dev
 List-Id: <landlock.lists.linux.dev>
 List-Post: <mailto:landlock@lists.linux.dev>
@@ -87,214 +71,103 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Infomaniak-Routing: alpha
 
-Landlock restricts a task's ambient rights, as described in the original
-submission [1].  An enforcement report needs to distinguish a missing
-check from use of authority already granted or an operation that the
-policy never restricted.  The general kernel threat model does not
-describe that boundary for a Landlock domain.
+A survey of open-source Go projects using Landlock found increasing use
+of direct system calls [1]. Recommend the maintained Rust and Go
+libraries up front so readers can reuse tested ABI compatibility
+handling rather than implement it themselves.
 
-TCP and MPTCP illustrate why this distinction matters.  The TCP rights
-apply to TCP sockets, not MPTCP sockets, even when an MPTCP socket
-communicates with a plain TCP peer.  Extending the TCP rights to MPTCP
-could turn operations allowed under existing policies into denials.
-Separate rights let Landlock extend coverage incrementally without
-changing what those policies restrict.
+Move the best-effort rationale to the compatibility section so it
+applies equally to readers using a library or the system calls. Explain
+when to use strict enforcement without changing the C example.
 
-Document how to identify the applicable restriction and subject.  A
-missing check on one operation differs in impact from losing an
-inherited domain, and other mechanisms may still deny the operation.
-Link to the userspace guide for file descriptor rights and credential
-selection.  Retitle the document to reflect its focus on Landlock's
-security design.
+Title the page "Sandboxing guide" to distinguish it from the security
+design page, and retain the old anchor for existing links.
 
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://blog.gnoack.org/post/go-landlock-stats-2026 [1]
 Cc: Günther Noack <gnoack@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Willy Tarreau <w@1wt.eu>
-Link: https://lore.kernel.org/r/20210422154123.13086-1-mic@digikod.net [1]
-Closes: https://github.com/landlock-lsm/linux/issues/64
 Signed-off-by: Mickaël Salaün <mic@digikod.net>
 ---
+ Documentation/userspace-api/landlock.rst | 39 ++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
-Changes since v3:
-https://patch.msgid.link/20261207202349.2805999-3-mic@digikod.net
-- Explain the layer checks in terms of an attempted operation, and
-  distinguish rights on an open file from credentials for a new open.
-- Name TCP Fast Open, clarify the report categories, and point feature
-  requesters to the mailing-list archive as well as the issue tracker.
-
-Changes since v1:
-https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
-- Classify the documented operation rather than its effect alone, and
-  cover loss of restrictions without an explicit domain transition
-  (pointed out by Noack).  Distinguish intentional TSYNC policy
-  replacement from such loss.
-- Classify a missed check as under-enforcement even if another mechanism
-  denies the operation.
-- Describe per-category permissions alongside access rights and scopes.
-- Make the TCP example hinge on the socket protocol, and explain why
-  separate MPTCP rights would preserve existing TCP policies.
-- Distinguish an open file from a new open relative to a directory FD
-  (suggested by Noack).  Refer to the userspace guide for file
-  descriptor rights and io_uring delegation.
-- Clarify that userspace chooses best-effort fallback; the kernel
-  rejects unknown handled rights.
-- Keep impact brief and drop the sandbox-construction guidance and
-  duplicated limitations and logging details.
----
- Documentation/security/landlock.rst      | 104 ++++++++++++++++++++++-
- Documentation/userspace-api/landlock.rst |   4 +
- 2 files changed, 104 insertions(+), 4 deletions(-)
-
-diff --git a/Documentation/security/landlock.rst b/Documentation/security/landlock.rst
-index 98c2e7139e8d..8226bd0e77b6 100644
---- a/Documentation/security/landlock.rst
-+++ b/Documentation/security/landlock.rst
-@@ -3,12 +3,12 @@
- .. Copyright © 2019-2020 ANSSI
- .. Copyright © 2026 Cloudflare, Inc.
- 
--==================================
--Landlock LSM: kernel documentation
--==================================
-+=========================
-+Landlock: Security design
-+=========================
- 
- :Author: Mickaël Salaün
--:Date: November 2026
-+:Date: December 2026
- 
- Landlock's goal is to create scoped access-control (i.e. sandboxing).  To
- harden a whole system, this feature should be available to any process,
-@@ -29,6 +29,102 @@ constraints can be added.
- User space documentation can be found here:
- Documentation/userspace-api/landlock.rst.
- 
-+Threat model
-+============
-+
-+This section concerns policy enforcement.  Vulnerabilities in Landlock's
-+implementation, like those in other kernel code, are also subject to
-+Documentation/process/threat-model.rst.
-+
-+What Landlock protects
-+----------------------
-+
-+A Landlock domain is the policy enforced on a thread.  It is attached to the
-+thread's credentials, inherited by its children and preserved across
-+:manpage:`execve(2)`.  Each enforced ruleset adds a layer.  A Landlock domain
-+allows an operation only if every layer allows it.  A thread cannot regain
-+access by enforcing another ruleset on itself.
-+
-+* A layer declares which access rights and permissions it handles.  Rules
-+  grant exceptions to these restrictions, for example to open files beneath a
-+  directory or to exercise a particular Linux capability.  Where a rule grant
-+  is required, at least one applicable rule in the layer must grant each
-+  handled right or permission the operation needs.  Some controls also allow
-+  access without a rule, for example through a domain-scope exception.
-+* A layer can scope an outgoing interaction.  For example, it can restrict
-+  signals sent to other processes to recipients in the domain it creates or in
-+  descendant domains.
-+* Some restrictions are implicit.  For example, a sandboxed tracer thread can
-+  only establish a tracing relationship with a target thread in the same or
-+  a descendant domain, regardless of the rights its rulesets handle.
-+
-+Threads of one process share an address space and are not security boundaries.
-+A successful sys_landlock_restrict_self() call with
-+``LANDLOCK_RESTRICT_SELF_TSYNC`` replaces the sibling threads' policies with
-+the caller's resulting Landlock policy rather than adding a layer to theirs.
-+
-+Authority already held
-+----------------------
-+
-+Adding a layer does not revoke rights already attached to an open file.
-+Those rights stay with the open file when its descriptor is inherited or
-+passed to another process, even one in a less restricted domain (see
-+:ref:`landlock-fd-rights`).
-+
-+Opening another file relative to a directory descriptor is a new access.
-+The descriptor identifies where to start lookup, not which files the task may
-+open.
-+
-+Landlock can restrict a caller's connections to a service's socket, but work
-+performed under the service's own credentials is subject to the service's
-+policy, not the caller's.
-+
-+Asynchronous work can use credentials, including a Landlock domain, different
-+from those of the submitting thread.  For example, an io_uring file open can
-+use a registered personality's saved credentials (see
-+:ref:`landlock-io-uring-credentials`).
-+
-+Classifying a report
-+--------------------
-+
-+Identify the documented operation and the Landlock restrictions that should
-+have applied to it, including which credentials should have governed it.
-+Consult :ref:`userspace-api/landlock:Kernel interface` for the scope of each
-+control.  A Landlock restriction applies to the operation it covers regardless
-+of which system call performs it.  For example, the TCP connect right covers
-+connecting a TCP socket through :manpage:`connect(2)` or as part of TCP Fast
-+Open.  It does not cover connecting an MPTCP socket.
-+
-+Classify the report by what Landlock was expected to enforce:
-+
-+* **Under-enforcement:** Landlock fails to enforce an applicable restriction,
-+  even if another mechanism ultimately denies the operation.  Unexpected loss
-+  of an inherited restriction is also a security bug, even without an explicit
-+  domain transition.  The sibling synchronization described above is
-+  intentional.  Holding a capability does not exempt a task from an applicable
-+  Landlock restriction.
-+* **Over-enforcement:** Landlock denies more than its contract requires.  This
-+  is a compatibility bug, not a bypass.  An intentional implicit denial is
-+  not over-enforcement.
-+* **No Landlock enforcement bug:** The active policy may permit the operation
-+  or leave it unrestricted.  An operation outside Landlock's documented
-+  coverage for the running ABI and kernel configuration is a coverage
-+  limitation.  Best-effort sandboxing is a userspace choice: the kernel
-+  rejects unknown handled rights (see
-+  :ref:`userspace-api/landlock:Compatibility`).
-+
-+For an enforcement bug, distinguish a missed check for one right from loss of
-+an entire domain; other access controls, including DAC and other LSMs, still
-+apply.  Follow Documentation/process/security-bugs.rst for security reports
-+and Documentation/admin-guide/reporting-issues.rst for ordinary bugs.
-+
-+Before filing a feature request for an operation Landlock cannot currently
-+restrict, check :ref:`userspace-api/landlock:Current limitations` and look for
-+duplicates in the
-+`Landlock issue tracker <https://github.com/landlock-lsm/linux/issues>`_ and
-+the `Linux Security Module mailing-list archive
-+<https://lore.kernel.org/linux-security-module/>`_.
-+
- Guiding principles for safe access controls
- ===========================================
- 
 diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 9afac00fdabe..6931bb64c43c 100644
+index 6931bb64c43c..6fd474575da2 100644
 --- a/Documentation/userspace-api/landlock.rst
 +++ b/Documentation/userspace-api/landlock.rst
-@@ -677,6 +677,8 @@ for writing, sidestepping the ``LANDLOCK_ACCESS_FS_TRUNCATE`` right.
+@@ -3,9 +3,11 @@
+ .. Copyright © 2019-2020 ANSSI
+ .. Copyright © 2021-2022 Microsoft Corporation
  
- The truncate right is associated with the opened file (see below).
- 
-+.. _landlock-fd-rights:
+-=====================================
+-Landlock: unprivileged access control
+-=====================================
++.. _landlock-unprivileged-access-control:
 +
- Rights associated with file descriptors
- ---------------------------------------
++==========================
++Landlock: Sandboxing guide
++==========================
  
-@@ -696,6 +698,8 @@ both before and after the enforcement.  It is also possible to pass such file
- descriptors between processes, keeping their Landlock properties, even when some
- of the involved processes do not have an enforced Landlock ruleset.
+ :Author: Mickaël Salaün
+ :Date: December 2026
+@@ -26,6 +28,19 @@ Developers can also easily check for Landlock support with a
+ If Landlock is not currently supported, we need to
+ :ref:`configure the kernel appropriately <kernel_support>`.
  
-+.. _landlock-io-uring-credentials:
++Landlock libraries
++==================
 +
- Sharing io_uring rings
- ----------------------
++When using Landlock from Rust or Go, we strongly recommend the `Landlock
++crate <https://crates.io/crates/landlock>`_ or the `Go Landlock package
++<https://pkg.go.dev/github.com/landlock-lsm/go-landlock/landlock>`_ rather
++than calling the system calls directly.  The Landlock team maintains these
++libraries and tests them across kernel versions.  They simplify sandbox setup
++and help it work across kernels that support different Landlock features.
++
++See the library documentation for examples.  For guidance on handling
++differences between kernel versions, see `Backward and forward compatibility`_.
++
+ Landlock rules
+ ==============
  
+@@ -101,13 +116,8 @@ to be explicit about the denied-by-default access rights.
+             LANDLOCK_PERMISSION_CAPABILITY_USE,
+     };
+ 
+-Because we may not know which kernel version an application will be executed
+-on, it is safer to follow a best-effort security approach.  Indeed, we
+-should try to protect users as much as possible whatever the kernel they are
+-using.
+-
+ To be compatible with older Linux versions, we detect the available Landlock ABI
+-version, and only use the available subset of access rights:
++version and filter out unsupported ruleset features:
+ 
+ .. code-block:: c
+ 
+@@ -738,12 +748,15 @@ handled access rights explicit enables the kernel and user space to have a clear
+ contract with each other.  This is required to make sure sandboxing will not
+ get stricter with a system update, which could break applications.
+ 
++Because we may not know which kernel version an application will be executed
++on, it is safer to follow a best-effort security approach.  Indeed, we
++should try to protect users as much as possible whatever the kernel they are
++using.  Use strict enforcement only when specific restrictions must be in place
++before proceeding.
++
+ Developers can subscribe to the `Landlock mailing list
+ <https://subspace.kernel.org/lists.linux.dev.html>`_ to knowingly update and
+-test their applications with the latest available features.  In the interest of
+-users, and because they may use different kernel versions, it is strongly
+-encouraged to follow a best-effort security approach by checking the Landlock
+-ABI version at runtime and only enforcing the supported features.
++test their applications with the latest available features.
+ 
+ .. _landlock_abi_versions:
+ 
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+prerequisite-patch-id: d2d03f753f07b39bd6004c072bb7d4c0a1b3df66
+prerequisite-patch-id: e42e8100c4c24e7bef66829d060a9fe06692fa08
 -- 
 2.56.1
 
